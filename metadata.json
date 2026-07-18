@@ -1,0 +1,1497 @@
+{
+  "metadata": {
+    "titre": "Lacs des Encantats - Mes Visites",
+    "dateExport": "2026-07-18T07:27:44.568Z",
+    "nombreLacsExportes": 51,
+    "totalLacs": 60,
+    "photosCopiees": 115,
+    "photosEnErreur": 0
+  },
+  "visites": [
+    {
+      "id": 1,
+      "nom": "Estanyola de Gerber",
+      "altitude": 2022,
+      "ordre": 1,
+      "valide": true,
+      "dateVisite": "2026-07-11T13:28:31.402Z",
+      "dateVisiteFormatee": "11/07/2026 15:28:31",
+      "position": {
+        "lat": 42.6416471,
+        "lng": 1.0022703,
+        "accuracy": 1.8480000495910645
+      },
+      "dossierPhotos": "1-estanyola-de-gerber",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5592.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5593.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5594.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nom": "Estanyet de Gerber de Baix",
+      "altitude": 2122,
+      "ordre": 2,
+      "valide": true,
+      "dateVisite": "2026-07-11T13:58:11.837Z",
+      "dateVisiteFormatee": "11/07/2026 15:58:11",
+      "position": {
+        "lat": 42.6350842,
+        "lng": 1.0003548,
+        "accuracy": 1.625
+      },
+      "dossierPhotos": "2-estanyet-de-gerber-de-baix",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5596.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5597.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nom": "Estany de Gerber",
+      "altitude": 2166,
+      "ordre": 3,
+      "valide": true,
+      "dateVisite": "2026-07-11T14:10:45.524Z",
+      "dateVisiteFormatee": "11/07/2026 16:10:45",
+      "position": {
+        "lat": 42.631166,
+        "lng": 0.9967124,
+        "accuracy": 1.8660000562667847
+      },
+      "dossierPhotos": "3-estany-de-gerber",
+      "nombrePhotos": 5,
+      "photos": [
+        {
+          "nomOriginal": "5599.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5600.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5601.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6007.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6006.jpg",
+          "fichier": "photo_5.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nom": "Estany Llong",
+      "altitude": 2318,
+      "ordre": 4,
+      "valide": true,
+      "dateVisite": "2026-07-11T14:50:59.757Z",
+      "dateVisiteFormatee": "11/07/2026 16:50:59",
+      "position": {
+        "lat": 42.6254249,
+        "lng": 0.9965549,
+        "accuracy": 1.6670000553131104
+      },
+      "dossierPhotos": "4-estany-llong",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5605.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5606.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5983.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nom": "Estany Redó",
+      "altitude": 2353,
+      "ordre": 5,
+      "valide": true,
+      "dateVisite": "2026-07-11T15:22:06.672Z",
+      "dateVisiteFormatee": "11/07/2026 17:22:06",
+      "position": {
+        "lat": 42.6182365,
+        "lng": 0.9916604,
+        "accuracy": 1.4600000381469727
+      },
+      "dossierPhotos": "5-estany-red",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5607.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5984.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "nom": "Estany de l'Illa",
+      "altitude": 2453,
+      "ordre": 6,
+      "valide": true,
+      "dateVisite": "2026-07-11T15:22:17.519Z",
+      "dateVisiteFormatee": "11/07/2026 17:22:17",
+      "position": {
+        "lat": 42.6182476,
+        "lng": 0.9916883,
+        "accuracy": 1.434000015258789
+      },
+      "dossierPhotos": "6-estany-de-lilla",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5608.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5610.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5609.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "nom": "Estany Negre de Dalt",
+      "altitude": 2440,
+      "ordre": 7,
+      "valide": true,
+      "dateVisite": "2026-07-11T15:29:24.198Z",
+      "dateVisiteFormatee": "11/07/2026 17:29:24",
+      "position": {
+        "lat": 42.6171057,
+        "lng": 0.9901756,
+        "accuracy": 1.3049999475479126
+      },
+      "dossierPhotos": "7-estany-negre-de-dalt",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5611.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "nom": "Lac Glaçat de Saboredo",
+      "altitude": 2506,
+      "ordre": 8,
+      "valide": true,
+      "dateVisite": "2026-07-11T15:58:48.163Z",
+      "dateVisiteFormatee": "11/07/2026 17:58:48",
+      "position": {
+        "lat": 42.6145998,
+        "lng": 0.983549,
+        "accuracy": 1.7039999961853027
+      },
+      "dossierPhotos": "8-lac-glacat-de-saboredo",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5612.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5613.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5614.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "nom": "Lac Major de Saboredo",
+      "altitude": 2348,
+      "ordre": 9,
+      "valide": true,
+      "dateVisite": "2026-07-11T16:37:42.353Z",
+      "dateVisiteFormatee": "11/07/2026 18:37:42",
+      "position": {
+        "lat": 42.6177272,
+        "lng": 0.9710686,
+        "accuracy": 2.184000015258789
+      },
+      "dossierPhotos": "9-lac-major-de-saboredo",
+      "nombrePhotos": 4,
+      "photos": [
+        {
+          "nomOriginal": "5615.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5616.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5987.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6019.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "nom": "Lac deth Miei",
+      "altitude": 2281,
+      "ordre": 10,
+      "valide": true,
+      "dateVisite": "2026-07-11T17:06:52.464Z",
+      "dateVisiteFormatee": "11/07/2026 19:06:52",
+      "position": {
+        "lat": 42.6192876,
+        "lng": 0.9620793,
+        "accuracy": 1.6019999980926514
+      },
+      "dossierPhotos": "10-lac-deth-miei",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5618.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "nom": "Lac de Naut",
+      "altitude": 2326,
+      "ordre": 11,
+      "valide": true,
+      "dateVisite": "2026-07-11T17:19:39.529Z",
+      "dateVisiteFormatee": "11/07/2026 19:19:39",
+      "position": {
+        "lat": 42.6142057,
+        "lng": 0.9638632,
+        "accuracy": 1.8890000581741333
+      },
+      "dossierPhotos": "11-lac-de-naut",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5620.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5619.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "nom": "Lac de Naut de Saboredo",
+      "altitude": 2341,
+      "ordre": 12,
+      "valide": true,
+      "dateVisite": "2026-07-11T18:01:04.339Z",
+      "dateVisiteFormatee": "11/07/2026 20:01:04",
+      "position": {
+        "lat": 42.612578,
+        "lng": 0.968897,
+        "accuracy": 2.138000011444092
+      },
+      "dossierPhotos": "12-lac-de-naut-de-saboredo",
+      "nombrePhotos": 4,
+      "photos": [
+        {
+          "nomOriginal": "5622.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5623.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5986.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6020.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "nom": "Estany del Barbs",
+      "altitude": 2375,
+      "ordre": 14,
+      "valide": true,
+      "dateVisite": "2026-07-12T06:52:55.375Z",
+      "dateVisiteFormatee": "12/07/2026 08:52:55",
+      "position": {
+        "lat": 42.6013098,
+        "lng": 0.9769763,
+        "accuracy": 1.5529999732971191
+      },
+      "dossierPhotos": "14-estany-del-barbs",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5637.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "nom": "Estany de la Munyidera",
+      "altitude": 2366,
+      "ordre": 15,
+      "valide": true,
+      "dateVisite": "2026-07-12T06:59:42.995Z",
+      "dateVisiteFormatee": "12/07/2026 08:59:42",
+      "position": {
+        "lat": 42.6004833,
+        "lng": 0.980027,
+        "accuracy": 2.0369999408721924
+      },
+      "dossierPhotos": "15-estany-de-la-munyidera",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5638.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "nom": "Estany Gran d'Amitges",
+      "altitude": 2370,
+      "ordre": 16,
+      "valide": true,
+      "dateVisite": "2026-07-12T07:04:00.482Z",
+      "dateVisiteFormatee": "12/07/2026 09:04:00",
+      "position": {
+        "lat": 42.5992023,
+        "lng": 0.9827555,
+        "accuracy": 1.8910000324249268
+      },
+      "dossierPhotos": "16-estany-gran-damitges",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5639.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5640.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5988.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "nom": "Estany de la Bassa",
+      "altitude": 2175,
+      "ordre": 17,
+      "valide": true,
+      "dateVisite": "2026-07-12T07:28:50.359Z",
+      "dateVisiteFormatee": "12/07/2026 09:28:50",
+      "position": {
+        "lat": 42.5925454,
+        "lng": 0.9858591,
+        "accuracy": 2.5199999809265137
+      },
+      "dossierPhotos": "17-estany-de-la-bassa",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5641.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5642.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5643.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "nom": "Estanyola de Ratera",
+      "altitude": 2149,
+      "ordre": 18,
+      "valide": true,
+      "dateVisite": "2026-07-12T07:46:30.126Z",
+      "dateVisiteFormatee": "12/07/2026 09:46:30",
+      "position": {
+        "lat": 42.5894048,
+        "lng": 0.9895186,
+        "accuracy": 1.4819999933242798
+      },
+      "dossierPhotos": "18-estanyola-de-ratera",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5644.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5645.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "nom": "Estany de Ratera",
+      "altitude": 2130,
+      "ordre": 19,
+      "valide": true,
+      "dateVisite": "2026-07-12T07:46:35.873Z",
+      "dateVisiteFormatee": "12/07/2026 09:46:35",
+      "position": {
+        "lat": 42.5894187,
+        "lng": 0.9895299,
+        "accuracy": 1.7259999513626099
+      },
+      "dossierPhotos": "19-estany-de-ratera",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5647.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5646.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "nom": "Estany de Sant Maurici",
+      "altitude": 1915,
+      "ordre": 20,
+      "valide": true,
+      "dateVisite": "2026-07-12T08:14:24.613Z",
+      "dateVisiteFormatee": "12/07/2026 10:14:24",
+      "position": {
+        "lat": 42.5821669,
+        "lng": 1.0101463,
+        "accuracy": 1.3739999532699585
+      },
+      "dossierPhotos": "20-estany-de-sant-maurici",
+      "nombrePhotos": 4,
+      "photos": [
+        {
+          "nomOriginal": "5649.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5651.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5648.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5652.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "nom": "Estany de Amagat",
+      "altitude": 2620,
+      "ordre": 21,
+      "valide": true,
+      "dateVisite": "2026-07-12T11:37:15.179Z",
+      "dateVisiteFormatee": "12/07/2026 13:37:15",
+      "position": {
+        "lat": 42.5507244,
+        "lng": 1.0238217,
+        "accuracy": 2.003000020980835
+      },
+      "dossierPhotos": "21-estany-de-amagat",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5656.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5655.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "nom": "Estany de la Cabana",
+      "altitude": 2377,
+      "ordre": 22,
+      "valide": true,
+      "dateVisite": "2026-07-12T12:15:41.581Z",
+      "dateVisiteFormatee": "12/07/2026 14:15:41",
+      "position": {
+        "lat": 42.5494247,
+        "lng": 1.0396853,
+        "accuracy": 1.6649999618530273
+      },
+      "dossierPhotos": "22-estany-de-la-cabana",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5660.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5661.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "nom": "Estany Tort de Peguera",
+      "altitude": 2317,
+      "ordre": 23,
+      "valide": true,
+      "dateVisite": "2026-07-12T13:11:04.150Z",
+      "dateVisiteFormatee": "12/07/2026 15:11:04",
+      "position": {
+        "lat": 42.5458062,
+        "lng": 1.0441431,
+        "accuracy": 1.5449999570846558
+      },
+      "dossierPhotos": "23-estany-tort-de-peguera",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5666.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5663.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5662.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "nom": "Estany Negre de Peguera",
+      "altitude": 2337,
+      "ordre": 24,
+      "valide": true,
+      "dateVisite": "2026-07-12T13:18:49.940Z",
+      "dateVisiteFormatee": "12/07/2026 15:18:49",
+      "position": {
+        "lat": 42.5429418,
+        "lng": 1.043585,
+        "accuracy": 1.5410000085830688
+      },
+      "dossierPhotos": "24-estany-negre-de-peguera",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5670.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5671.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "nom": "Estany de la Coveta",
+      "altitude": 2399,
+      "ordre": 25,
+      "valide": true,
+      "dateVisite": "2026-07-12T13:28:47.782Z",
+      "dateVisiteFormatee": "12/07/2026 15:28:47",
+      "position": {
+        "lat": 42.5423293,
+        "lng": 1.0406225,
+        "accuracy": 1.3220000267028809
+      },
+      "dossierPhotos": "25-estany-de-la-coveta",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5674.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5675.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "nom": "Estany de LLastra",
+      "altitude": 2429,
+      "ordre": 26,
+      "valide": true,
+      "dateVisite": "2026-07-12T13:57:58.504Z",
+      "dateVisiteFormatee": "12/07/2026 15:57:58",
+      "position": {
+        "lat": 42.5406776,
+        "lng": 1.0346191,
+        "accuracy": 1.5269999504089355
+      },
+      "dossierPhotos": "26-estany-de-llastra",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5676.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5677.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "nom": "Estanny Cubeto",
+      "altitude": 2517,
+      "ordre": 27,
+      "valide": true,
+      "dateVisite": "2026-07-12T14:28:55.269Z",
+      "dateVisiteFormatee": "12/07/2026 16:28:55",
+      "position": {
+        "lat": 42.5375671,
+        "lng": 1.0270794,
+        "accuracy": 1.3370000123977661
+      },
+      "dossierPhotos": "27-estanny-cubeto",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5679.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "nom": "Estany del Cap de Port",
+      "altitude": 2523,
+      "ordre": 28,
+      "valide": true,
+      "dateVisite": "2026-07-12T14:34:45.415Z",
+      "dateVisiteFormatee": "12/07/2026 16:34:45",
+      "position": {
+        "lat": 42.5360883,
+        "lng": 1.0262315,
+        "accuracy": 1.8739999532699585
+      },
+      "dossierPhotos": "28-estany-del-cap-de-port",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5681.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5680.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "nom": "Estany de Saburó",
+      "altitude": 2474,
+      "ordre": 29,
+      "valide": true,
+      "dateVisite": "2026-07-12T15:12:55.039Z",
+      "dateVisiteFormatee": "12/07/2026 17:12:55",
+      "position": {
+        "lat": 42.5287405,
+        "lng": 1.0192366,
+        "accuracy": 1.6649999618530273
+      },
+      "dossierPhotos": "29-estany-de-sabur",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5683.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "nom": "Estany de Mar",
+      "altitude": 2442,
+      "ordre": 30,
+      "valide": true,
+      "dateVisite": "2026-07-12T15:11:51.556Z",
+      "dateVisiteFormatee": "12/07/2026 17:11:51",
+      "position": {
+        "lat": 42.5287886,
+        "lng": 1.01928,
+        "accuracy": 1.8589999675750732
+      },
+      "dossierPhotos": "30-estany-de-mar",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5684.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5685.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "nom": "Estany de la Frescal",
+      "altitude": 2422,
+      "ordre": 31,
+      "valide": true,
+      "dateVisite": "2026-07-12T15:57:37.227Z",
+      "dateVisiteFormatee": "12/07/2026 17:57:37",
+      "position": {
+        "lat": 42.5190431,
+        "lng": 1.010453,
+        "accuracy": 1.9049999713897705
+      },
+      "dossierPhotos": "31-estany-de-la-frescal",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5686.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "nom": "Estany de la Colomina",
+      "altitude": 2416,
+      "ordre": 32,
+      "valide": true,
+      "dateVisite": "2026-07-12T16:06:11.505Z",
+      "dateVisiteFormatee": "12/07/2026 18:06:11",
+      "position": {
+        "lat": 42.5190227,
+        "lng": 1.0056588,
+        "accuracy": 1.6619999408721924
+      },
+      "dossierPhotos": "32-estany-de-la-colomina",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5687.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5689.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "nom": "Estany Tort",
+      "altitude": 2297,
+      "ordre": 33,
+      "valide": true,
+      "dateVisite": "2026-07-12T16:31:56.330Z",
+      "dateVisiteFormatee": "12/07/2026 18:31:56",
+      "position": {
+        "lat": 42.5177311,
+        "lng": 0.9898685,
+        "accuracy": 1.4299999475479126
+      },
+      "dossierPhotos": "33-estany-tort",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5699.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5701.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "nom": "Estany de Nariolo",
+      "altitude": 2303,
+      "ordre": 34,
+      "valide": true,
+      "dateVisite": "2026-07-12T17:05:43.003Z",
+      "dateVisiteFormatee": "12/07/2026 19:05:43",
+      "position": {
+        "lat": 42.5290787,
+        "lng": 0.9742139,
+        "accuracy": 3.065999984741211
+      },
+      "dossierPhotos": "34-estany-de-nariolo",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5700.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5702.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "nom": "Estany d'Eixerola",
+      "altitude": 2355,
+      "ordre": 35,
+      "valide": true,
+      "dateVisite": "2026-07-12T18:42:06.178Z",
+      "dateVisiteFormatee": "12/07/2026 20:42:06",
+      "position": {
+        "lat": 42.5396529,
+        "lng": 0.9705751,
+        "accuracy": 1.1699999570846558
+      },
+      "dossierPhotos": "35-estany-deixerola",
+      "nombrePhotos": 4,
+      "photos": [
+        {
+          "nomOriginal": "5703.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6008.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6009.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6010.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "nom": "Estany de Dellui",
+      "altitude": 2350,
+      "ordre": 36,
+      "valide": true,
+      "dateVisite": "2026-07-13T05:04:48.011Z",
+      "dateVisiteFormatee": "13/07/2026 07:04:48",
+      "position": {
+        "lat": 42.5473103,
+        "lng": 0.9505532,
+        "accuracy": 2.2339999675750732
+      },
+      "dossierPhotos": "36-estany-de-dellui",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "6011.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "nom": "Estanyets de Dellui",
+      "altitude": 2317,
+      "ordre": 37,
+      "valide": true,
+      "dateVisite": "2026-07-13T05:04:58.770Z",
+      "dateVisiteFormatee": "13/07/2026 07:04:58",
+      "position": {
+        "lat": 42.5473002,
+        "lng": 0.9505974,
+        "accuracy": 1.5219999551773071
+      },
+      "dossierPhotos": "37-estanyets-de-dellui",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5711.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "nom": "Estany Llong",
+      "altitude": 2001,
+      "ordre": 38,
+      "valide": true,
+      "dateVisite": "2026-07-13T06:40:17.074Z",
+      "dateVisiteFormatee": "13/07/2026 08:40:17",
+      "position": null,
+      "dossierPhotos": "38-estany-llong",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5713.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "nom": "Estany del Bergús",
+      "altitude": 2444,
+      "ordre": 39,
+      "valide": true,
+      "dateVisite": "2026-07-13T08:19:05.201Z",
+      "dateVisiteFormatee": "13/07/2026 10:19:05",
+      "position": null,
+      "dossierPhotos": "39-estany-del-bergs",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5715.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "nom": "Lac de Ratèra de Colomèrs",
+      "altitude": 2490,
+      "ordre": 40,
+      "valide": true,
+      "dateVisite": "2026-07-13T11:45:22.062Z",
+      "dateVisiteFormatee": "13/07/2026 13:45:22",
+      "position": {
+        "lat": 42.5969071,
+        "lng": 0.9446422,
+        "accuracy": 1.8519999980926514
+      },
+      "dossierPhotos": "40-lac-de-ratera-de-colomers",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5725.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5724.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "nom": "Lac deth Cap de Colomèrs",
+      "altitude": 2526,
+      "ordre": 41,
+      "valide": true,
+      "dateVisite": "2026-07-13T12:00:34.782Z",
+      "dateVisiteFormatee": "13/07/2026 14:00:34",
+      "position": {
+        "lat": 42.5965357,
+        "lng": 0.942373,
+        "accuracy": 1.7020000219345093
+      },
+      "dossierPhotos": "41-lac-deth-cap-de-colomers",
+      "nombrePhotos": 4,
+      "photos": [
+        {
+          "nomOriginal": "5728.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5729.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6012.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6012.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "nom": "Lac Gelat",
+      "altitude": 2588,
+      "ordre": 42,
+      "valide": true,
+      "dateVisite": "2026-07-13T13:41:30.782Z",
+      "dateVisiteFormatee": "13/07/2026 15:41:30",
+      "position": {
+        "lat": 42.5993069,
+        "lng": 0.93221,
+        "accuracy": 1.5980000495910645
+      },
+      "dossierPhotos": "42-lac-gelat",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5731.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5732.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6005.png",
+          "fichier": "photo_3.png",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "nom": "Estany Tort de Colieto",
+      "altitude": 2366,
+      "ordre": 51,
+      "valide": true,
+      "dateVisite": "2026-07-13T15:37:33.334Z",
+      "dateVisiteFormatee": "13/07/2026 17:37:33",
+      "position": {
+        "lat": 42.5997295,
+        "lng": 0.8953786,
+        "accuracy": 1.781000018119812
+      },
+      "dossierPhotos": "51-estany-tort-de-colieto",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5734.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "nom": "Estany Gran de Colieto",
+      "altitude": 2185,
+      "ordre": 52,
+      "valide": true,
+      "dateVisite": "2026-07-13T15:37:10.363Z",
+      "dateVisiteFormatee": "13/07/2026 17:37:10",
+      "position": {
+        "lat": 42.5997183,
+        "lng": 0.8952314,
+        "accuracy": 1.069000005722046
+      },
+      "dossierPhotos": "52-estany-gran-de-colieto",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5735.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "nom": "Bassot de Colieto",
+      "altitude": 2151,
+      "ordre": 53,
+      "valide": true,
+      "dateVisite": "2026-07-13T16:05:10.674Z",
+      "dateVisiteFormatee": "13/07/2026 18:05:10",
+      "position": {
+        "lat": 42.603718,
+        "lng": 0.8815498,
+        "accuracy": 4.051000118255615
+      },
+      "dossierPhotos": "53-bassot-de-colieto",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5736.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5737.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "nom": "Estany Negre",
+      "altitude": 2126,
+      "ordre": 54,
+      "valide": true,
+      "dateVisite": "2026-07-14T00:32:39.851Z",
+      "dateVisiteFormatee": "14/07/2026 02:32:39",
+      "position": {
+        "lat": 42.6283626,
+        "lng": 0.8539938,
+        "accuracy": 1.465999960899353
+      },
+      "dossierPhotos": "54-estany-negre",
+      "nombrePhotos": 1,
+      "photos": [
+        {
+          "nomOriginal": "5738.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "nom": "Estany de Tumeneia de Baix",
+      "altitude": 2285,
+      "ordre": 55,
+      "valide": true,
+      "dateVisite": "2026-07-13T17:04:35.489Z",
+      "dateVisiteFormatee": "13/07/2026 19:04:35",
+      "position": {
+        "lat": 42.6131547,
+        "lng": 0.8667529,
+        "accuracy": 2.002000093460083
+      },
+      "dossierPhotos": "55-estany-de-tumeneia-de-baix",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5740.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6027.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "nom": "Estany de Tumeneia de Dalt",
+      "altitude": 2323,
+      "ordre": 56,
+      "valide": true,
+      "dateVisite": "2026-07-14T00:33:10.270Z",
+      "dateVisiteFormatee": "14/07/2026 02:33:10",
+      "position": {
+        "lat": 42.6283626,
+        "lng": 0.8539938,
+        "accuracy": 1.5709999799728394
+      },
+      "dossierPhotos": "56-estany-de-tumeneia-de-dalt",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5744.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "6028.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "nom": "Lac de Mar",
+      "altitude": 2250,
+      "ordre": 57,
+      "valide": true,
+      "dateVisite": "2026-07-14T05:05:34.555Z",
+      "dateVisiteFormatee": "14/07/2026 07:05:34",
+      "position": {
+        "lat": 42.6285924,
+        "lng": 0.8457592,
+        "accuracy": 1.5269999504089355
+      },
+      "dossierPhotos": "57-lac-de-mar",
+      "nombrePhotos": 5,
+      "photos": [
+        {
+          "nomOriginal": "5746.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5747.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5990.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5989.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5978.jpg",
+          "fichier": "photo_5.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "nom": "Lac Tòrt de Rius",
+      "altitude": 2349,
+      "ordre": 58,
+      "valide": true,
+      "dateVisite": "2026-07-14T06:29:36.252Z",
+      "dateVisiteFormatee": "14/07/2026 08:29:36",
+      "position": {
+        "lat": 42.6202675,
+        "lng": 0.8253935,
+        "accuracy": 1.5950000286102295
+      },
+      "dossierPhotos": "58-lac-trt-de-rius",
+      "nombrePhotos": 4,
+      "photos": [
+        {
+          "nomOriginal": "5756.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5757.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5968.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5993.jpg",
+          "fichier": "photo_4.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "nom": "Lac de Rius",
+      "altitude": 2324,
+      "ordre": 59,
+      "valide": true,
+      "dateVisite": "2026-07-14T08:36:47.418Z",
+      "dateVisiteFormatee": "14/07/2026 10:36:47",
+      "position": {
+        "lat": 42.6389055,
+        "lng": 0.7914727,
+        "accuracy": 1.5420000553131104
+      },
+      "dossierPhotos": "59-lac-de-rius",
+      "nombrePhotos": 2,
+      "photos": [
+        {
+          "nomOriginal": "5758.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5759.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "nom": "Lac Redon",
+      "altitude": 2240,
+      "ordre": 60,
+      "valide": true,
+      "dateVisite": "2026-07-14T08:40:23.716Z",
+      "dateVisiteFormatee": "14/07/2026 10:40:23",
+      "position": {
+        "lat": 42.6384814,
+        "lng": 0.789726,
+        "accuracy": 1.6699999570846558
+      },
+      "dossierPhotos": "60-lac-redon",
+      "nombrePhotos": 3,
+      "photos": [
+        {
+          "nomOriginal": "5760.jpg",
+          "fichier": "photo_1.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5995.jpg",
+          "fichier": "photo_2.jpg",
+          "statut": "copiee"
+        },
+        {
+          "nomOriginal": "5994.jpg",
+          "fichier": "photo_3.jpg",
+          "statut": "copiee"
+        }
+      ]
+    }
+  ]
+}

@@ -175,14 +175,25 @@
       var symbole = p.type === 'bivouac' ? '⛺' : '🏔️';
       var icon = L.divIcon({
         className: '',
-        html: '<div class="poi-marker poi-marker--' + p.type + '">' + symbole + '</div>',
+        html: '<div class="poi-marker poi-marker--' + p.type + '" tabindex="0" role="button" aria-label="' + p.nom.replace(/"/g, '&quot;') + '">' + symbole + '</div>',
         iconSize: [26, 26],
         iconAnchor: [13, 13]
       });
       var marker = L.marker([p.lat, p.lon], { icon: icon, keyboard: false, zIndexOffset: -100 });
       marker.bindTooltip(p.nom, { direction: 'top', offset: [0, -14], className: 'lac-tooltip' });
+      marker.on('click', function () { openPoiPanel(p); });
       marker.addTo(map);
       allBounds.push([p.lat, p.lon]);
+
+      var el = marker.getElement();
+      if (el) {
+        var div = el.querySelector('.poi-marker');
+        if (div) {
+          div.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPoiPanel(p); }
+          });
+        }
+      }
     } catch (err) {
       console.error('POI ignoré (' + (p && p.nom) + '):', err);
     }
@@ -220,6 +231,61 @@
   var backdrop = document.getElementById('backdrop');
   var currentLacId = null;
   var currentPhotos = [];
+  var highlightMarker = null;
+
+  function highlightLac(lac) {
+    removeHighlight();
+    var icon = L.divIcon({
+      className: '',
+      html: '<div class="highlight-ring"></div>',
+      iconSize: [34, 34],
+      iconAnchor: [17, 17]
+    });
+    highlightMarker = L.marker([lac.lat, lac.lon], { icon: icon, interactive: false, zIndexOffset: 900 }).addTo(map);
+  }
+
+  function removeHighlight() {
+    if (highlightMarker) {
+      map.removeLayer(highlightMarker);
+      highlightMarker = null;
+    }
+  }
+
+  function findLacIndex(lacId) {
+    return DATA.lacs.findIndex(function (l) { return l.id === lacId; });
+  }
+
+  function goToLac(offset) {
+    var idx = findLacIndex(currentLacId);
+    if (idx === -1) return;
+    var total = DATA.lacs.length;
+    var newIdx = (idx + offset + total) % total; // boucle en début/fin de liste
+    openPanel(DATA.lacs[newIdx].id);
+  }
+
+  // Centre la carte sur le point, mais dans la zone réellement VISIBLE
+  // (le panneau photo masque jusqu'à 82% de l'écran sur mobile, ou 400px à droite sur desktop —
+  // un panTo classique centrerait le point juste derrière le panneau, invisible).
+  function panToVisible(latlng) {
+    latlng = L.latLng(latlng);
+    var zoom = map.getZoom();
+    var targetPoint = map.project(latlng, zoom);
+    var size = map.getSize();
+    var offset;
+
+    if (size.x < 820) {
+      // Feuille du bas (mobile) : zone visible = bande du haut (~18% de la hauteur)
+      var visibleH = size.y * 0.18;
+      offset = L.point(0, (visibleH / 2) - (size.y / 2));
+    } else {
+      // Panneau latéral (desktop, 400px de large à droite) : zone visible = reste à gauche
+      var visibleW = size.x - 400;
+      offset = L.point((visibleW / 2) - (size.x / 2), 0);
+    }
+
+    var newCenterPoint = targetPoint.subtract(offset);
+    map.panTo(map.unproject(newCenterPoint, zoom), { animate: true });
+  }
 
   function openPanel(lacId) {
     var lac = lacsById[lacId];
@@ -232,7 +298,13 @@
     }).join('');
 
     panelContent.innerHTML =
-      '<p class="lac-eyebrow">' + (lac.jour || '') + ' · #' + lac.ordre + '</p>' +
+      '<div class="lac-eyebrow-row">' +
+        '<p class="lac-eyebrow">' + (lac.jour || '') + ' · #' + lac.ordre + '</p>' +
+        '<div class="lac-nav">' +
+          '<button class="lac-nav-btn" id="lacPrev" aria-label="Lac précédent">◀</button>' +
+          '<button class="lac-nav-btn" id="lacNext" aria-label="Lac suivant">▶</button>' +
+        '</div>' +
+      '</div>' +
       '<h2 class="lac-title">' + lac.nom + '</h2>' +
       '<div class="lac-meta">' +
         '<span>⛰️ ' + lac.altitude + ' m</span>' +
@@ -243,6 +315,11 @@
       '<div class="photo-grid">' + photosHtml + '</div>';
 
     renderPanelStars();
+
+    var prevBtn = document.getElementById('lacPrev');
+    var nextBtn = document.getElementById('lacNext');
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToLac(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToLac(1); });
 
     panelContent.querySelectorAll('img').forEach(function (img) {
       img.addEventListener('click', function () {
@@ -256,7 +333,42 @@
 
     history.replaceState(null, '', '#lac-' + lacId);
 
-    map.panTo([lac.lat, lac.lon], { animate: true });
+    highlightLac(lac);
+    panToVisible([lac.lat, lac.lon]);
+  }
+
+  function openPoiPanel(p) {
+    currentLacId = null; // ce n'est pas un lac : pas d'étoiles, pas de #lac- dans l'URL
+    removeHighlight();
+    var photos = p.photos || [];
+    currentPhotos = photos.map(function (f) { return 'photos/poi/' + p.dossier + '/' + f; });
+
+    var photosHtml = currentPhotos.map(function (src, i) {
+      return '<img src="' + src + '" alt="' + p.nom + ' — photo ' + (i + 1) + '" loading="lazy" decoding="async" data-idx="' + i + '">';
+    }).join('');
+
+    var typeLabel = p.type === 'bivouac' ? '⛺ Bivouac' : '🏔️ Sommet';
+
+    panelContent.innerHTML =
+      '<p class="lac-eyebrow">' + typeLabel + '</p>' +
+      '<h2 class="lac-title">' + p.nom + '</h2>' +
+      (currentPhotos.length
+        ? '<div class="photo-grid">' + photosHtml + '</div>'
+        : '<p class="poi-empty">Pas encore de photo pour ce point.</p>');
+
+    panelContent.querySelectorAll('img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        openLightbox(parseInt(img.dataset.idx, 10));
+      });
+    });
+
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    backdrop.hidden = false;
+
+    if (location.hash) history.replaceState(null, '', location.pathname);
+
+    panToVisible([p.lat, p.lon]);
   }
 
   function closePanel() {
@@ -264,6 +376,7 @@
     panel.setAttribute('aria-hidden', 'true');
     backdrop.hidden = true;
     currentLacId = null;
+    removeHighlight();
     if (location.hash) history.replaceState(null, '', location.pathname);
   }
 
