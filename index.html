@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Le défi des 50 lacs — Encantats</title>
+<meta name="description" content="4 jours à travers les Encantats, Pyrénées — 50 lacs photographiés le long du parcours.">
+<meta name="theme-color" content="#0E1418">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <header class="hud">
+    <a href="https://www.youtube.com/@PyrRandoTrail" target="_blank" rel="noopener" class="hud-logo-link" aria-label="Chaîne YouTube Rando Trail dans les Pyrénées">
+      <img src="logo.png" alt="Rando Trail dans les Pyrénées" class="hud-logo">
+    </a>
+    <div class="hud-text">
+      <p class="hud-eyebrow">Encantats · Pyrénées</p>
+      <h1 class="hud-title">Le défi des 50 lacs</h1>
+      <p class="hud-stats">51 lacs photographiés</p>
+      <p class="hud-stats">4 jours - 120 km - 8 800 m D+</p>
+      <p class="hud-visits" id="hudVisits"></p>
+    </div>
+  </header>
+
+  <nav class="legend" aria-label="Filtrer par jour">
+    <button class="chip chip--list" id="btnListe" type="button">☰ Liste</button>
+    <button class="chip chip--top10" id="btnTop10" type="button">🏆 Top 10</button>
+    <button class="chip" data-jour="Jour 1" style="--chip-color:#4FA8A0" type="button">Jour 1</button>
+    <button class="chip" data-jour="Jour 2" style="--chip-color:#7FB88A" type="button">Jour 2</button>
+    <button class="chip" data-jour="Jour 3" style="--chip-color:#C98A4B" type="button">Jour 3</button>
+    <button class="chip" data-jour="Jour 4" style="--chip-color:#E8A33D" type="button">Jour 4</button>
+  </nav>
+
+  <div id="backdrop" hidden></div>
+
+  <aside id="panel" aria-hidden="true">
+    <button class="panel-close" id="panelClose" aria-label="Fermer">✕</button>
+    <div class="panel-drag" aria-hidden="true"></div>
+    <div id="panelContent"></div>
+  </aside>
+
+  <div id="listOverlay" hidden>
+    <div class="list-header">
+      <h2>Les 50 lacs</h2>
+      <button class="panel-close" id="listClose" aria-label="Fermer">✕</button>
+    </div>
+    <div id="listItems"></div>
+  </div>
+
+  <div id="top10Overlay" hidden>
+    <div class="list-header">
+      <h2>🏆 Top 10 des lacs</h2>
+      <button class="panel-close" id="top10Close" aria-label="Fermer">✕</button>
+    </div>
+    <p class="top10-sub">Classement établi à partir des votes des visiteurs</p>
+    <div id="top10Items"></div>
+  </div>
+
+  <div id="lightbox" hidden>
+    <button id="lightboxClose" aria-label="Fermer la photo">✕</button>
+    <button id="lightboxPrev" aria-label="Photo précédente">‹</button>
+    <img id="lightboxImg" src="" alt="">
+    <button id="lightboxNext" aria-label="Photo suivante">›</button>
+  </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

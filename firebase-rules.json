@@ -1,0 +1,33 @@
+{
+  "rules": {
+    "votes": {
+      ".read": true,
+      "$lacId": {
+        "$visitorId": {
+          ".write": true,
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+        }
+      }
+    },
+    "visits": {
+      ".read": true,
+      "totalCount": {
+        ".write": true,
+        ".validate": "newData.isNumber()"
+      },
+      "uniqueCount": {
+        ".write": true,
+        ".validate": "newData.isNumber()"
+      },
+      "uniqueVisitors": {
+        "$visitorId": {
+          ".write": true
+        }
+      }
+    },
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
