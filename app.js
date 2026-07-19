@@ -409,6 +409,11 @@
         '</div>' +
       '</div>' +
       '<h2 class="lac-title">' + p.nom + '</h2>' +
+      '<div class="lac-meta">' +
+        (p.altitude ? '<span>⛰️ ' + p.altitude + ' m</span>' : '') +
+        (p.date ? '<span>📅 ' + p.date + '</span>' : '') +
+        '<span>📸 ' + currentPhotos.length + ' photo' + (currentPhotos.length > 1 ? 's' : '') + '</span>' +
+      '</div>' +
       '<div id="panelLike"></div>' +
       (currentPhotos.length
         ? '<div class="photo-grid">' + photosHtml + '</div>'
@@ -541,7 +546,8 @@
     });
     var poiItems = (DATA.poi || []).map(function (p) {
       var typeLabel = p.type === 'bivouac' ? '⛺ Bivouac' : '🏔️ Sommet';
-      return { type: 'poi', nom: p.nom, sub: typeLabel, id: p.dossier, stats: poiStats(p) };
+      var sub = typeLabel + (p.altitude ? ' · ' + p.altitude + ' m' : '');
+      return { type: 'poi', nom: p.nom, sub: sub, id: p.dossier, stats: poiStats(p) };
     });
 
     var ranked = lacItems.concat(poiItems)
@@ -558,7 +564,7 @@
       return '<button class="list-item top10-item" data-type="' + r.type + '" data-id="' + r.id + '">' +
         '<span class="num top10-rank">' + (i + 1) + '</span>' +
         '<span class="info"><div class="name">' + r.nom + '</div>' +
-        '<div class="sub">' + r.sub + ' · ♥ ' + r.stats.count + ' j\'aime</div></span>' +
+        '<div class="sub">' + r.sub + ' · <span class="like-compact">♥ ' + r.stats.count + '</span> j\'aime</div></span>' +
         '</button>';
     }).join('');
 

@@ -37,7 +37,17 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
+
+# Pillow est optionnel : nécessaire uniquement pour lire la date EXIF des photos
+# des points d'intérêt. Le script continue de fonctionner sans (juste pas de date POI).
+try:
+    from PIL import Image
+    from PIL.ExifTags import TAGS
+    PIL_DISPONIBLE = True
+except ImportError:
+    PIL_DISPONIBLE = False
 
 NS = '{http://www.topografix.com/GPX/1/1}'
 
@@ -59,6 +69,13 @@ SOMMETS_VOULUS_BRUTS = [
     'Gran Tuc de Colomèrs',
     "Tuc deth Pòrt de Vielha",
 ]
+
+# Altitudes officielles des sommets (le GPX ne les fournit pas de façon fiable)
+ALTITUDES_SOMMETS_BRUTES = {
+    'Tuc de Ratèra': 2861,
+    'Gran Tuc de Colomèrs': 2933,
+    "Tuc deth Pòrt de Vielha": 2606,
+}
 
 # Couleur par jour (doit rester cohérent avec app.js / style.css)
 DAY_COLORS = {'Jour 1': '#4FA8A0', 'Jour 2': '#7FB88A', 'Jour 3': '#C98A4B', 'Jour 4': '#E8A33D'}
@@ -151,6 +168,26 @@ def photos_du_dossier(chemin_dossier):
     return sorted(f.name for f in chemin_dossier.iterdir() if f.suffix.lower() in EXTENSIONS_IMAGES)
 
 
+def date_exif(chemin_photo):
+    """Lit la date de prise de vue (EXIF) d'une photo. Retourne None si indisponible
+    (pas de Pillow installé, pas de métadonnées EXIF, format non supporté, etc.)."""
+    if not PIL_DISPONIBLE:
+        return None
+    try:
+        img = Image.open(chemin_photo)
+        exif = img.getexif()
+        if not exif:
+            return None
+        for tag_id, valeur in exif.items():
+            tag = TAGS.get(tag_id, tag_id)
+            if tag in ('DateTimeOriginal', 'DateTime'):
+                dt = datetime.strptime(str(valeur), '%Y:%m:%d %H:%M:%S')
+                return dt.strftime('%d/%m/%Y %H:%M:%S')
+    except Exception:
+        pass
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Programme principal
 # ---------------------------------------------------------------------------
@@ -208,21 +245,25 @@ def main():
     print(f"🥾 Tracés trouvés : {', '.join(f'{n} ({len(p)} pts)' for n, p in tracks.items())}")
 
     # --- Points d'intérêt : bivouacs + sommets choisis ---
+    ALTITUDES_SOMMETS = {norm(k): v for k, v in ALTITUDES_SOMMETS_BRUTES.items()}
     poi = []
     for w in root.findall(f'{NS}wpt'):
         type_el = w.find(f'{NS}type')
         name_el = w.find(f'{NS}name')
+        ele_el = w.find(f'{NS}ele')
         typ = type_el.text if type_el is not None else ''
         name = name_el.text if name_el is not None else ''
         lat, lon = float(w.get('lat')), float(w.get('lon'))
         if typ == 'camping':
             day, idx, _ = nearest_day((lat, lon), tracks)
+            altitude = round(float(ele_el.text)) if ele_el is not None else None
             poi.append({'nom': f'Bivouac {day}', 'type': 'bivouac', 'lat': lat, 'lon': lon,
-                        '_navDay': day, '_navIdx': idx})
+                        'altitude': altitude, '_navDay': day, '_navIdx': idx})
         elif typ == 'sommet' and norm(name) in SOMMETS_VOULUS:
             day, idx, _ = nearest_day((lat, lon), tracks)
+            altitude = ALTITUDES_SOMMETS.get(norm(name))
             poi.append({'nom': name, 'type': 'sommet', 'lat': lat, 'lon': lon,
-                        '_navDay': day, '_navIdx': idx})
+                        'altitude': altitude, '_navDay': day, '_navIdx': idx})
 
     print(f"📍 Points d'intérêt : {len(poi)} ({sum(1 for p in poi if p['type']=='bivouac')} bivouacs, "
           f"{sum(1 for p in poi if p['type']=='sommet')} sommets)")
@@ -230,11 +271,14 @@ def main():
     # --- Photos des points d'intérêt (dossiers remplis manuellement) ---
     poi_photos_dir = ici / 'photos' / 'poi'
     total_photos_poi = 0
+    if not PIL_DISPONIBLE:
+        print("ℹ️  Pillow non installé (pip install Pillow) : date des POI non disponible (altitude OK quand même)")
     for p in poi:
         d = slug(p['nom'])
         p['dossier'] = d
         fichiers = photos_du_dossier(poi_photos_dir / d)
         p['photos'] = fichiers
+        p['date'] = date_exif(poi_photos_dir / d / fichiers[0]) if fichiers else None
         total_photos_poi += len(fichiers)
         marque = f"{len(fichiers)} photo(s)" if fichiers else "aucune photo (dossier vide ou absent)"
         print(f"   📷 {p['nom']:25} → photos/poi/{d}/  [{marque}]")

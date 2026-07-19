@@ -65,6 +65,7 @@ Un script régénère `data.js` automatiquement. **La liste des lacs visités es
 - Le fichier **`metadata.json`** (celui déjà utilisé, pas besoin de le régénérer sauf si la liste des lacs visités change un jour)
 - Le fichier **`.gpx`** de votre parcours (celui avec les traces "Jour 1" à "Jour 4")
 - Python 3 installé sur votre ordinateur
+- *(Optionnel)* Le module Pillow (`pip install Pillow`) pour que la date des photos de bivouacs/sommets soit détectée automatiquement — sans lui, tout fonctionne quand même, seule cette date sera absente
 
 ### Ajouter, retoucher ou retirer des photos
 
