@@ -431,46 +431,48 @@ html, body {
 .list-item .name { font-weight: 500; font-size: 14px; }
 .list-item .sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
 
-/* ---------- Étoiles (panneau lac) ---------- */
-#panelStars {
+/* ---------- Coeur "j'aime" (panneau lac) ---------- */
+#panelLike {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 18px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
-.stars-row {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 6px;
-}
-.star-btn {
+.like-btn {
   background: none;
   border: none;
-  font-size: 26px;
+  font-size: 30px;
   line-height: 1;
-  color: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.35);
   cursor: pointer;
   padding: 2px;
   transition: transform 0.15s ease, color 0.15s ease;
 }
-.star-btn:hover, .star-btn:hover ~ .star-btn { transform: scale(1.1); }
-.star-btn.is-filled { color: var(--dawn); }
-.stars-summary {
+.like-btn:hover { transform: scale(1.15); }
+.like-btn.is-liked {
+  color: #EF4444;
+  animation: like-pop 0.35s ease;
+}
+@keyframes like-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.like-summary {
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--text-dim);
 }
-.stars-mine { color: var(--dawn); }
 
-/* Étoiles compactes (liste / top10) */
-.stars-compact {
-  color: var(--dawn);
+/* Coeur compact (liste / top10) */
+.like-compact {
+  color: #EF4444;
 }
-.stars-compact--empty {
+.like-compact--empty {
   color: var(--text-dim);
   font-style: italic;
-}
-.stars-compact-count {
-  color: var(--text-dim);
 }
 
 /* ---------- Top 10 ---------- */

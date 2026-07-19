@@ -1,11 +1,20 @@
 {
   "rules": {
-    "votes": {
+    "likes": {
       ".read": true,
       "$lacId": {
         "$visitorId": {
           ".write": true,
-          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+          ".validate": "newData.isBoolean() && newData.val() === true"
+        }
+      }
+    },
+    "poiLikes": {
+      ".read": true,
+      "$poiId": {
+        "$visitorId": {
+          ".write": true,
+          ".validate": "newData.isBoolean() && newData.val() === true"
         }
       }
     },

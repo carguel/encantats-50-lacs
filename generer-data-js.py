@@ -116,14 +116,16 @@ def rdp(points, epsilon):
 
 
 def nearest_day(pos, tracks):
-    """Trouve le jour dont le tracé passe le plus près de `pos`."""
-    best_day, best_dist = None, float('inf')
+    """Trouve le jour + la position exacte (index dans le tracé) les plus proches de `pos`.
+    Retourne (jour, index_dans_le_trace, distance_en_m). L'index sert à ordonner
+    chronologiquement les points (lacs et POI) le long du parcours."""
+    best_day, best_idx, best_dist = None, None, float('inf')
     for day, pts in tracks.items():
-        for p in pts[::5]:  # sous-échantillonnage pour la vitesse
+        for i, p in enumerate(pts):
             d = haversine(pos, p)
             if d < best_dist:
-                best_dist, best_day = d, day
-    return best_day, best_dist
+                best_dist, best_day, best_idx = d, day, i
+    return best_day, best_idx, best_dist
 
 
 def trouver_fichier_gpx(dossier):
@@ -214,10 +216,13 @@ def main():
         name = name_el.text if name_el is not None else ''
         lat, lon = float(w.get('lat')), float(w.get('lon'))
         if typ == 'camping':
-            day, _ = nearest_day((lat, lon), tracks)
-            poi.append({'nom': f'Bivouac {day}', 'type': 'bivouac', 'lat': lat, 'lon': lon})
+            day, idx, _ = nearest_day((lat, lon), tracks)
+            poi.append({'nom': f'Bivouac {day}', 'type': 'bivouac', 'lat': lat, 'lon': lon,
+                        '_navDay': day, '_navIdx': idx})
         elif typ == 'sommet' and norm(name) in SOMMETS_VOULUS:
-            poi.append({'nom': name, 'type': 'sommet', 'lat': lat, 'lon': lon})
+            day, idx, _ = nearest_day((lat, lon), tracks)
+            poi.append({'nom': name, 'type': 'sommet', 'lat': lat, 'lon': lon,
+                        '_navDay': day, '_navIdx': idx})
 
     print(f"📍 Points d'intérêt : {len(poi)} ({sum(1 for p in poi if p['type']=='bivouac')} bivouacs, "
           f"{sum(1 for p in poi if p['type']=='sommet')} sommets)")
@@ -283,16 +288,21 @@ def main():
             sans_photo.append(f"{v['nom']} (photos/{dossier}/)")
             continue
 
-        day, dist = nearest_day(chosen, tracks)
+        day, idx, dist = nearest_day(chosen, tracks)
         lacs_out.append({
             'id': v['id'], 'nom': v['nom'], 'altitude': v['altitude'], 'ordre': v['ordre'],
             'date': v['dateVisiteFormatee'], 'lat': chosen[0], 'lon': chosen[1],
             'jour': day, 'distJour': round(dist),
             'dossier': dossier,
-            'photos': fichiers
+            'photos': fichiers,
+            '_navDay': day, '_navIdx': idx
         })
 
     lacs_out.sort(key=lambda l: l['ordre'])
+    # Renumérotation 1..N pour l'affichage (l'ordre chronologique d'origine, sur 60 lacs,
+    # sert uniquement au tri ci-dessus ; "id" reste inchangé, seul "ordre" est renuméroté)
+    for i, l in enumerate(lacs_out, start=1):
+        l['ordre'] = i
 
     print(f"\n✅ Lacs affichés (avec photo) : {len(lacs_out)} / {len(visites)} lacs visités")
     if sans_photo:
@@ -301,6 +311,19 @@ def main():
             print(f"   - {s}")
     if unmatched:
         print(f"⚠️  Non trouvés dans le GPX (vérifiez l'orthographe ou ajoutez un alias) : {unmatched}")
+
+    # --- Ordre chronologique combiné (lacs + POI), pour la navigation précédent/suivant ---
+    # Basé sur la position réelle de chaque point le long des 4 tracés (jour + index dans le tracé),
+    # calculée automatiquement à partir du GPX — pas besoin de le spécifier à la main.
+    DAY_ORDER = {'Jour 1': 0, 'Jour 2': 1, 'Jour 3': 2, 'Jour 4': 3}
+    combinable = [('lac', l) for l in lacs_out] + [('poi', p) for p in poi]
+    combinable.sort(key=lambda t: (DAY_ORDER.get(t[1]['_navDay'], 99), t[1]['_navIdx']))
+    for i, (_, obj) in enumerate(combinable):
+        obj['navIndex'] = i
+        del obj['_navDay']
+        del obj['_navIdx']
+
+    print(f"🧭 Ordre de navigation calculé sur {len(combinable)} points (lacs + POI mélangés chronologiquement)")
 
     # --- Construction du payload final ---
     payload = {

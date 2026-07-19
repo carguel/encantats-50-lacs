@@ -28,8 +28,9 @@
   }
   var visitorId = getVisitorId();
 
-  // ---------- Firebase : votes + compteur de visites ----------
-  var votesData = {};       // { lacId: { visitorId: note, ... }, ... }
+  // ---------- Firebase : likes + compteur de visites ----------
+  var likesData = {};       // { lacId: { visitorId: true, ... }, ... }
+  var poiLikesData = {};    // { poiDossier: { visitorId: true, ... }, ... }
   var firebaseReady = (typeof db !== 'undefined');
 
   if (firebaseReady) {
@@ -53,40 +54,70 @@
         if (el) el.textContent = '👣 ' + total + ' visite' + (total > 1 ? 's' : '') + ' · ' + uniques + ' visiteur' + (uniques > 1 ? 's' : '') + ' unique' + (uniques > 1 ? 's' : '');
       }, function (err) { console.error('Lecture visites:', err); });
 
-      // Votes (mis à jour en direct)
-      db.ref('votes').on('value', function (snap) {
-        votesData = snap.val() || {};
+      // Likes des lacs (mis à jour en direct)
+      db.ref('likes').on('value', function (snap) {
+        likesData = snap.val() || {};
         refreshOpenViews();
-      }, function (err) { console.error('Lecture votes:', err); });
+      }, function (err) { console.error('Lecture likes:', err); });
+
+      // Likes des points d'intérêt (bivouacs / sommets)
+      db.ref('poiLikes').on('value', function (snap) {
+        poiLikesData = snap.val() || {};
+        refreshOpenViews();
+      }, function (err) { console.error('Lecture poiLikes:', err); });
 
     } catch (err) {
       console.error('Firebase indisponible:', err);
       firebaseReady = false;
     }
   } else {
-    console.warn('Firebase non chargé : votes et compteur de visites désactivés.');
+    console.warn('Firebase non chargé : likes et compteur de visites désactivés.');
   }
 
   function lacStats(lacId) {
-    var votes = votesData[lacId] || {};
-    var vals = Object.keys(votes).map(function (k) { return votes[k]; });
-    var count = vals.length;
-    var avg = count ? vals.reduce(function (a, b) { return a + b; }, 0) / count : 0;
-    return { count: count, avg: avg, mine: votes[visitorId] || 0 };
+    var likes = likesData[lacId] || {};
+    var count = Object.keys(likes).length;
+    return { count: count, liked: !!likes[visitorId] };
   }
 
-  function castVote(lacId, rating) {
+  function poiStats(poi) {
+    var likes = poiLikesData[poi.dossier] || {};
+    var count = Object.keys(likes).length;
+    return { count: count, liked: !!likes[visitorId] };
+  }
+
+  function toggleLike(lacId) {
     if (!firebaseReady) {
-      alert('⚠️ Le vote n\'est pas disponible pour le moment (connexion au serveur impossible).');
+      alert('⚠️ Le "j\'aime" n\'est pas disponible pour le moment (connexion au serveur impossible).');
       return;
     }
-    db.ref('votes/' + lacId + '/' + visitorId).set(rating);
+    var ref = db.ref('likes/' + lacId + '/' + visitorId);
+    var stats = lacStats(lacId);
+    if (stats.liked) {
+      ref.remove();
+    } else {
+      ref.set(true);
+    }
   }
 
-  // Rafraîchit les vues actuellement ouvertes quand les votes changent en direct
+  function togglePoiLike(poi) {
+    if (!firebaseReady) {
+      alert('⚠️ Le "j\'aime" n\'est pas disponible pour le moment (connexion au serveur impossible).');
+      return;
+    }
+    var ref = db.ref('poiLikes/' + poi.dossier + '/' + visitorId);
+    var stats = poiStats(poi);
+    if (stats.liked) {
+      ref.remove();
+    } else {
+      ref.set(true);
+    }
+  }
+
+  // Rafraîchit les vues actuellement ouvertes quand les likes changent en direct
   function refreshOpenViews() {
-    if (currentLacId !== null && panel.classList.contains('open')) {
-      renderPanelStars();
+    if ((currentLacId !== null || currentPoi) && panel.classList.contains('open')) {
+      renderPanelLike();
     }
     if (!top10Overlay.hidden) buildTop10();
     if (!listOverlay.hidden) buildListe();
@@ -230,6 +261,7 @@
   var panelContent = document.getElementById('panelContent');
   var backdrop = document.getElementById('backdrop');
   var currentLacId = null;
+  var currentPoi = null;
   var currentPhotos = [];
   var highlightMarker = null;
 
@@ -251,16 +283,33 @@
     }
   }
 
-  function findLacIndex(lacId) {
-    return DATA.lacs.findIndex(function (l) { return l.id === lacId; });
+  // Séquence de navigation combinée (lacs + POI), dans l'ordre chronologique
+  // réel du parcours (navIndex calculé par le script Python à partir du GPX).
+  var navSequence = DATA.lacs.map(function (l) { return { type: 'lac', id: l.id, navIndex: l.navIndex }; })
+    .concat((DATA.poi || []).map(function (p) { return { type: 'poi', id: p.dossier, navIndex: p.navIndex }; }))
+    .sort(function (a, b) { return a.navIndex - b.navIndex; });
+
+  function currentNavPosition() {
+    if (currentLacId !== null) {
+      return navSequence.findIndex(function (it) { return it.type === 'lac' && it.id === currentLacId; });
+    }
+    if (currentPoi) {
+      return navSequence.findIndex(function (it) { return it.type === 'poi' && it.id === currentPoi.dossier; });
+    }
+    return -1;
   }
 
   function goToLac(offset) {
-    var idx = findLacIndex(currentLacId);
+    var idx = currentNavPosition();
     if (idx === -1) return;
-    var total = DATA.lacs.length;
-    var newIdx = (idx + offset + total) % total; // boucle en début/fin de liste
-    openPanel(DATA.lacs[newIdx].id);
+    var total = navSequence.length;
+    var item = navSequence[(idx + offset + total) % total]; // boucle en début/fin de séquence
+    if (item.type === 'lac') {
+      openPanel(item.id);
+    } else {
+      var poi = (DATA.poi || []).find(function (p) { return p.dossier === item.id; });
+      if (poi) openPoiPanel(poi);
+    }
   }
 
   // Centre la carte sur le point, mais dans la zone réellement VISIBLE
@@ -291,6 +340,7 @@
     var lac = lacsById[lacId];
     if (!lac) return;
     currentLacId = lacId;
+    currentPoi = null;
     currentPhotos = lac.photos.map(function (f) { return 'photos/' + lac.dossier + '/' + f; });
 
     var photosHtml = currentPhotos.map(function (src, i) {
@@ -311,10 +361,10 @@
         '<span>📅 ' + (lac.date || '') + '</span>' +
         '<span>📸 ' + currentPhotos.length + ' photo' + (currentPhotos.length > 1 ? 's' : '') + '</span>' +
       '</div>' +
-      '<div id="panelStars"></div>' +
+      '<div id="panelLike"></div>' +
       '<div class="photo-grid">' + photosHtml + '</div>';
 
-    renderPanelStars();
+    renderPanelLike();
 
     var prevBtn = document.getElementById('lacPrev');
     var nextBtn = document.getElementById('lacNext');
@@ -338,7 +388,8 @@
   }
 
   function openPoiPanel(p) {
-    currentLacId = null; // ce n'est pas un lac : pas d'étoiles, pas de #lac- dans l'URL
+    currentLacId = null;
+    currentPoi = p;
     removeHighlight();
     var photos = p.photos || [];
     currentPhotos = photos.map(function (f) { return 'photos/poi/' + p.dossier + '/' + f; });
@@ -350,11 +401,25 @@
     var typeLabel = p.type === 'bivouac' ? '⛺ Bivouac' : '🏔️ Sommet';
 
     panelContent.innerHTML =
-      '<p class="lac-eyebrow">' + typeLabel + '</p>' +
+      '<div class="lac-eyebrow-row">' +
+        '<p class="lac-eyebrow">' + typeLabel + '</p>' +
+        '<div class="lac-nav">' +
+          '<button class="lac-nav-btn" id="lacPrev" aria-label="Point précédent">◀</button>' +
+          '<button class="lac-nav-btn" id="lacNext" aria-label="Point suivant">▶</button>' +
+        '</div>' +
+      '</div>' +
       '<h2 class="lac-title">' + p.nom + '</h2>' +
+      '<div id="panelLike"></div>' +
       (currentPhotos.length
         ? '<div class="photo-grid">' + photosHtml + '</div>'
         : '<p class="poi-empty">Pas encore de photo pour ce point.</p>');
+
+    renderPanelLike();
+
+    var prevBtn = document.getElementById('lacPrev');
+    var nextBtn = document.getElementById('lacNext');
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToLac(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToLac(1); });
 
     panelContent.querySelectorAll('img').forEach(function (img) {
       img.addEventListener('click', function () {
@@ -368,6 +433,7 @@
 
     if (location.hash) history.replaceState(null, '', location.pathname);
 
+    highlightLac(p);
     panToVisible([p.lat, p.lon]);
   }
 
@@ -376,6 +442,7 @@
     panel.setAttribute('aria-hidden', 'true');
     backdrop.hidden = true;
     currentLacId = null;
+    currentPoi = null;
     removeHighlight();
     if (location.hash) history.replaceState(null, '', location.pathname);
   }
@@ -387,39 +454,47 @@
     closePanel();
   });
 
-  // ---------- Étoiles (notation interactive dans le panneau) ----------
-  function renderPanelStars() {
-    var box = document.getElementById('panelStars');
-    if (!box || currentLacId === null) return;
-    var stats = lacStats(currentLacId);
+  // ---------- Coeur "j'aime" (dans le panneau) ----------
+  function renderPanelLike() {
+    var box = document.getElementById('panelLike');
+    if (!box) return;
 
-    var starsHtml = '';
-    for (var i = 1; i <= 5; i++) {
-      var filled = i <= stats.mine;
-      starsHtml += '<button class="star-btn' + (filled ? ' is-filled' : '') + '" data-rating="' + i + '" aria-label="Noter ' + i + ' étoile' + (i > 1 ? 's' : '') + '">★</button>';
+    var stats, onToggle, sujet;
+    if (currentLacId !== null) {
+      stats = lacStats(currentLacId);
+      onToggle = function () { toggleLike(currentLacId); };
+      sujet = 'ce lac';
+    } else if (currentPoi) {
+      stats = poiStats(currentPoi);
+      onToggle = function () { togglePoiLike(currentPoi); };
+      sujet = 'ce lieu';
+    } else {
+      return;
+    }
+
+    var summary;
+    if (stats.count === 0) {
+      summary = 'Soyez le premier à l\'aimer !';
+    } else if (stats.count === 1) {
+      summary = '1 personne aime ' + sujet;
+    } else {
+      summary = stats.count + ' personnes aiment ' + sujet;
     }
 
     box.innerHTML =
-      '<div class="stars-row">' + starsHtml + '</div>' +
-      '<div class="stars-summary">' +
-        (stats.count > 0
-          ? '⭐ ' + stats.avg.toFixed(1) + '/5 · ' + stats.count + ' vote' + (stats.count > 1 ? 's' : '')
-          : 'Soyez le premier à voter !') +
-        (stats.mine ? ' · <span class="stars-mine">votre note : ' + stats.mine + '/5</span>' : '') +
-      '</div>';
+      '<button class="like-btn' + (stats.liked ? ' is-liked' : '') + '" id="likeBtn" aria-pressed="' + stats.liked + '" aria-label="J\'aime">' +
+        '<span class="like-icon">' + (stats.liked ? '♥' : '♡') + '</span>' +
+      '</button>' +
+      '<span class="like-summary">' + summary + '</span>';
 
-    box.querySelectorAll('.star-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        castVote(currentLacId, parseInt(btn.dataset.rating, 10));
-      });
-    });
+    document.getElementById('likeBtn').addEventListener('click', onToggle);
   }
 
-  // Rendu étoiles compact (lecture seule), pour la liste et le Top 10
-  function starsCompactHtml(lacId) {
+  // Rendu compact (lecture seule), pour la liste et le Top 10
+  function likeCompactHtml(lacId) {
     var stats = lacStats(lacId);
-    if (!stats.count) return '<span class="stars-compact stars-compact--empty">— pas encore noté</span>';
-    return '<span class="stars-compact">⭐ ' + stats.avg.toFixed(1) + ' <span class="stars-compact-count">(' + stats.count + ')</span></span>';
+    if (!stats.count) return '<span class="like-compact like-compact--empty">— pas encore aimé</span>';
+    return '<span class="like-compact">♥ ' + stats.count + '</span>';
   }
 
   // ---------- Liste complete (fallback) ----------
@@ -435,7 +510,7 @@
         '<span class="num">#' + lac.ordre + '</span>' +
         '<span class="dot" style="background:' + color + '"></span>' +
         '<span class="info"><div class="name">' + lac.nom + '</div>' +
-        '<div class="sub">' + lac.altitude + ' m · ' + lac.photos.length + ' photo' + (lac.photos.length > 1 ? 's' : '') + ' · ' + starsCompactHtml(lac.id) + '</div></span>' +
+        '<div class="sub">' + lac.altitude + ' m · ' + lac.photos.length + ' photo' + (lac.photos.length > 1 ? 's' : '') + ' · ' + likeCompactHtml(lac.id) + '</div></span>' +
         '</button>';
     }).join('');
 
@@ -461,32 +536,41 @@
   var top10Items = document.getElementById('top10Items');
 
   function buildTop10() {
-    var ranked = DATA.lacs
-      .map(function (lac) { return { lac: lac, stats: lacStats(lac.id) }; })
+    var lacItems = DATA.lacs.map(function (lac) {
+      return { type: 'lac', nom: lac.nom, sub: lac.altitude + ' m', id: lac.id, stats: lacStats(lac.id) };
+    });
+    var poiItems = (DATA.poi || []).map(function (p) {
+      var typeLabel = p.type === 'bivouac' ? '⛺ Bivouac' : '🏔️ Sommet';
+      return { type: 'poi', nom: p.nom, sub: typeLabel, id: p.dossier, stats: poiStats(p) };
+    });
+
+    var ranked = lacItems.concat(poiItems)
       .filter(function (r) { return r.stats.count > 0; })
-      .sort(function (a, b) {
-        if (b.stats.avg !== a.stats.avg) return b.stats.avg - a.stats.avg;
-        return b.stats.count - a.stats.count;
-      })
+      .sort(function (a, b) { return b.stats.count - a.stats.count; })
       .slice(0, 10);
 
     if (!ranked.length) {
-      top10Items.innerHTML = '<p class="top10-empty">Aucun vote pour l\'instant — soyez les premiers à noter des lacs !</p>';
+      top10Items.innerHTML = '<p class="top10-empty">Aucun "j\'aime" pour l\'instant — soyez les premiers à en donner !</p>';
       return;
     }
 
     top10Items.innerHTML = ranked.map(function (r, i) {
-      return '<button class="list-item top10-item" data-id="' + r.lac.id + '">' +
+      return '<button class="list-item top10-item" data-type="' + r.type + '" data-id="' + r.id + '">' +
         '<span class="num top10-rank">' + (i + 1) + '</span>' +
-        '<span class="info"><div class="name">' + r.lac.nom + '</div>' +
-        '<div class="sub">' + r.lac.altitude + ' m · ⭐ ' + r.stats.avg.toFixed(1) + '/5 · ' + r.stats.count + ' vote' + (r.stats.count > 1 ? 's' : '') + '</div></span>' +
+        '<span class="info"><div class="name">' + r.nom + '</div>' +
+        '<div class="sub">' + r.sub + ' · ♥ ' + r.stats.count + ' j\'aime</div></span>' +
         '</button>';
     }).join('');
 
     top10Items.querySelectorAll('.top10-item').forEach(function (btn) {
       btn.addEventListener('click', function () {
         closeTop10();
-        openPanel(parseInt(btn.dataset.id, 10));
+        if (btn.dataset.type === 'lac') {
+          openPanel(parseInt(btn.dataset.id, 10));
+        } else {
+          var poi = (DATA.poi || []).find(function (p) { return p.dossier === btn.dataset.id; });
+          if (poi) openPoiPanel(poi);
+        }
       });
     });
   }
